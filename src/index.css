@@ -1,0 +1,28 @@
+/* ============================================
+   GLOBAL STYLES FOR PROJECT ALPHA MAP
+   This file sets the foundation for the 
+   entire app's appearance
+   ============================================ */
+
+/* Import Tailwind's base styles, components, 
+   and utility classes */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Remove all default browser spacing and 
+   make every element include padding/border 
+   in its size calculation */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Make the app fill the entire screen 
+   with no scrollbars */
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
