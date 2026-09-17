@@ -586,13 +586,12 @@ const [searchQuery, setSearchQuery] = useState('');
         </button>
 
         {/* 1. Close profile card container */}
-      </div>
-    );
-  })
-
-  {/* 2. Close the entire profiles list scroll container */}
-</div>
-)}
+        {/* Profile Card End */}
+        </div>
+      ))}
+    {/* Profiles List Wrapper End */}
+    </div>
+  )}
 
         {/* ════════════════════════════
             ADD NEW VIEW
