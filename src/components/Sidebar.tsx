@@ -588,7 +588,7 @@ const [searchQuery, setSearchQuery] = useState('');
         {/* 1. Close profile card container */}
         {/* Profile Card End */}
         </div>
-      ))
+    })
     {/* Profiles List Wrapper End */}
     </div>
   )}
