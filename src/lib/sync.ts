@@ -121,3 +121,23 @@ export const syncWithSupabase = async (): Promise<void> => {
     }
   }
 };
+// ── DELETE a profile locally and remotely ──────────────
+export const deleteProfile = async (id: string): Promise<void> => {
+  // 1. Remove immediately from local storage
+  const profiles = getLocalProfiles().filter(p => p.id !== id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles));
+
+  // 2. Remove from Supabase if online
+  if (navigator.onLine) {
+    try {
+      const { error } = await supabase
+        .from('profiles')
+        .delete()
+        .eq('id', id);
+
+      if (error) console.error('Cloud deletion error:', error);
+    } catch (e) {
+      console.error('Failed to sync deletion to cloud:', e);
+    }
+  }
+};

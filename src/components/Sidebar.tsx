@@ -558,6 +558,32 @@ const [searchQuery, setSearchQuery] = useState('');
       ✓ Visited
     </div>
   )}
+          {/* Delete profile button */}
+          <button
+            onClick={async (e) => {
+              e.stopPropagation();
+              const confirmed = window.confirm(`Remove ${p.full_name} from mission profiles?`);
+              if (confirmed) {
+                await deleteProfile(p.id);
+                onProfileAdded();
+              }
+            }}
+            style={{
+              marginTop: 6,
+              width: '100%',
+              background: 'rgba(239,68,68,0.1)',
+              border: '1px solid rgba(239,68,68,0.3)',
+              borderRadius: 8,
+              padding: '7px 0',
+              fontSize: 13,
+              fontWeight: 600,
+              color: '#dc2626',
+              cursor: 'pointer',
+            }}
+          >
+            🗑 Remove Profile
+          </button>
+        </div>
 
 </div>
                   </div>
