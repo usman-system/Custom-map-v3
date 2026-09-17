@@ -581,17 +581,18 @@ const [searchQuery, setSearchQuery] = useState('');
               cursor: 'pointer',
             }}
           >
-            🗑 Remove Profile
-          </button>
-        </div>
+          {/* End of delete button text */}
+          Remove Profile
+        </button>
 
+        {/* 1. Close profile card container */}
+      </div>
+    );
+  })
+
+  {/* 2. Close the entire profiles list scroll container */}
 </div>
-                  </div>
-                );
-              })
-            )}
-          </>
-        )}
+)}
 
         {/* ════════════════════════════
             ADD NEW VIEW
