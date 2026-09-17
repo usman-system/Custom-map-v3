@@ -799,5 +799,6 @@ const [searchQuery, setSearchQuery] = useState('');
         )}
       </div>
     </div>
+   </div>
   );
 };
