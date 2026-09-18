@@ -588,10 +588,11 @@ const [searchQuery, setSearchQuery] = useState('');
         {/* 1. Close profile card container */}
         {/* Profile Card End */}
         </div>
-        ))}
-    {/* Profiles List Wrapper End */}
-    </div>
+      );
+    })
   )}
+  </>
+)}
 
         {/* ════════════════════════════
             ADD NEW VIEW
@@ -800,6 +801,5 @@ const [searchQuery, setSearchQuery] = useState('');
         )}
       </div>
     </div>
-   </div>
   );
 };
