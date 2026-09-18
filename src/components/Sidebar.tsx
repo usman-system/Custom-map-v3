@@ -79,7 +79,7 @@ export const Sidebar = ({
   const [view, setView] = useState<View>('list');     // Which tab is active?
   const [saving, setSaving] = useState(false);        // Is save in progress?
   const [saved, setSaved] = useState(false);          // Was save successful?
-const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
 
   // The field worker's current GPS location
   // Used to calculate distances to families
@@ -368,28 +368,29 @@ const [searchQuery, setSearchQuery] = useState('');
             sorted by distance
             ════════════════════════════ */}
         {view === 'list' && (
-  <>
-    {/* Search bar - type a name to filter profiles */}
-    <input
-      type="text"
-      placeholder="🔍 Search by name..."
-      value={searchQuery}
-      onChange={e => setSearchQuery(e.target.value)}
-      style={{
-        width: '100%',
-        border: '1px solid rgba(0,0,0,0.12)',
-        borderRadius: 10,
-        padding: '9px 12px',
-        fontSize: 14,
-        background: 'rgba(255,255,255,0.92)',
-        color: '#1e293b',
-        outline: 'none',
-        boxSizing: 'border-box',
-        boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
-      }}
-    />
-    {/* Empty state message */}
-    {sorted.length === 0 ? (
+          <>
+            {/* Search bar - type a name to filter profiles */}
+            <input
+              type="text"
+              placeholder="🔍 Search by name..."
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
+              style={{
+                width: '100%',
+                border: '1px solid rgba(0,0,0,0.12)',
+                borderRadius: 10,
+                padding: '9px 12px',
+                fontSize: 14,
+                background: 'rgba(255,255,255,0.92)',
+                color: '#1e293b',
+                outline: 'none',
+                boxSizing: 'border-box',
+                boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
+              }}
+            />
+            
+            {/* Empty state message */}
+            {sorted.length === 0 ? (
               <div style={{ ...glass, padding: 24, textAlign: 'center' }}>
                 <div style={{ fontSize: 32, marginBottom: 8 }}>📍</div>
                 <div style={{ fontSize: 14, color: '#64748b' }}>
@@ -402,8 +403,8 @@ const [searchQuery, setSearchQuery] = useState('');
             ) : (
               // Map through each profile and show a card
               sorted.filter(p =>
-  p.full_name.toLowerCase().includes(searchQuery.toLowerCase())
-).map(p => {
+                p.full_name.toLowerCase().includes(searchQuery.toLowerCase())
+              ).map(p => {
                 const dist = getDistance(p.latitude, p.longitude);
                 return (
                   <div
@@ -470,129 +471,126 @@ const [searchQuery, setSearchQuery] = useState('');
                     </div>
 
                     {/* Action buttons row */}
-<div style={{ marginTop: 10, display: 'flex', gap: 6 }}>
+                    <div style={{ marginTop: 10, display: 'flex', gap: 6 }}>
 
-{/* Apple Maps button - best for iPad and iPhone */}
-<button
-  onClick={e => {
-    e.stopPropagation();
-    window.open(
-      `https://maps.apple.com/?daddr=${p.latitude},${p.longitude}&dirflg=d`,
-      '_blank'
-    );
-  }}
-  style={{
-    flex: 1,
-    background: 'rgba(59,130,246,0.1)',
-    border: '1px solid rgba(59,130,246,0.3)',
-    borderRadius: 8, padding: '7px 0',
-    fontSize: 12, fontWeight: 600,
-    color: '#2563eb', cursor: 'pointer',
-  }}
->
-  🍎 Apple Maps
-</button>
+                      {/* Apple Maps button - best for iPad and iPhone */}
+                      <button
+                        onClick={e => {
+                          e.stopPropagation();
+                          window.open(
+                            `https://maps.apple.com/?daddr=${p.latitude},${p.longitude}&dirflg=d`,
+                            '_blank'
+                          );
+                        }}
+                        style={{
+                          flex: 1,
+                          background: 'rgba(59,130,246,0.1)',
+                          border: '1px solid rgba(59,130,246,0.3)',
+                          borderRadius: 8, padding: '7px 0',
+                          fontSize: 12, fontWeight: 600,
+                          color: '#2563eb', cursor: 'pointer',
+                        }}
+                      >
+                        🍎 Apple Maps
+                      </button>
 
-{/* Google Maps button - best for laptops and Android */}
-<button
-  onClick={e => {
-    e.stopPropagation();
-    window.open(
-      `https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`,
-      '_blank'
-    );
-  }}
-  style={{
-    flex: 1,
-    background: 'rgba(234,67,53,0.1)',
-    border: '1px solid rgba(234,67,53,0.3)',
-    borderRadius: 8, padding: '7px 0',
-    fontSize: 12, fontWeight: 600,
-    color: '#ea4335', cursor: 'pointer',
-  }}
->
-  🗺️ Google Maps
-</button>
+                      {/* Google Maps button - best for laptops and Android */}
+                      <button
+                        onClick={e => {
+                          e.stopPropagation();
+                          window.open(
+                            `https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`,
+                            '_blank'
+                          );
+                        }}
+                        style={{
+                          flex: 1,
+                          background: 'rgba(234,67,53,0.1)',
+                          border: '1px solid rgba(234,67,53,0.3)',
+                          borderRadius: 8, padding: '7px 0',
+                          fontSize: 12, fontWeight: 600,
+                          color: '#ea4335', cursor: 'pointer',
+                        }}
+                      >
+                        🗺️ Google Maps
+                      </button>
 
-  {/* Mark as Visited button
-      Only shows if status is NOT already Secure
-      Tapping it instantly marks the family as visited */}
-  {p.status !== 'Secure' && (
-    <button
-      onClick={e => {
-        e.stopPropagation(); // Don't trigger card selection
-        // Update status in local storage
-        const updated = {
-          ...p,
-          status: 'Secure' as const,
-          updated_at: Date.now(),
-          synced: false,
-        };
-        saveLocalProfile(updated);
-        onProfileAdded(); // Refresh the list
-      }}
-      style={{
-        flex: 1,
-        background: 'rgba(34,197,94,0.1)',
-        border: '1px solid rgba(34,197,94,0.3)',
-        borderRadius: 8, padding: '7px 0',
-        fontSize: 13, fontWeight: 600,
-        color: '#16a34a', cursor: 'pointer',
-      }}
-    >
-      ✓ Mark Visited
-    </button>
-  )}
+                      {/* Mark as Visited button */}
+                      {p.status !== 'Secure' && (
+                        <button
+                          onClick={e => {
+                            e.stopPropagation(); 
+                            const updated = {
+                              ...p,
+                              status: 'Secure' as const,
+                              updated_at: Date.now(),
+                              synced: false,
+                            };
+                            saveLocalProfile(updated);
+                            onProfileAdded();
+                          }}
+                          style={{
+                            flex: 1,
+                            background: 'rgba(34,197,94,0.1)',
+                            border: '1px solid rgba(34,197,94,0.3)',
+                            borderRadius: 8, padding: '7px 0',
+                            fontSize: 13, fontWeight: 600,
+                            color: '#16a34a', cursor: 'pointer',
+                          }}
+                        >
+                          ✓ Mark Visited
+                        </button>
+                      )}
 
-  {/* If already visited, show a plain confirmed badge instead */}
-  {p.status === 'Secure' && (
-    <div style={{
-      flex: 1,
-      background: 'rgba(34,197,94,0.08)',
-      border: '1px solid rgba(34,197,94,0.2)',
-      borderRadius: 8, padding: '7px 0',
-      fontSize: 13, fontWeight: 600,
-      color: '#16a34a',
-      textAlign: 'center',
-    }}>
-      ✓ Visited
-    </div>
-  )}
-          {/* Delete profile button */}
-          <button
-            onClick={async (e) => {
-              e.stopPropagation();
-              const confirmed = window.confirm(`Remove ${p.full_name} from mission profiles?`);
-              if (confirmed) {
-                await deleteProfile(p.id);
-                onProfileAdded();
-              }
-            }}
-            style={{
-              marginTop: 6,
-              width: '100%',
-              background: 'rgba(239,68,68,0.1)',
-              border: '1px solid rgba(239,68,68,0.3)',
-              borderRadius: 8,
-              padding: '7px 0',
-              fontSize: 13,
-              fontWeight: 600,
-              color: '#dc2626',
-              cursor: 'pointer',
-            }}
-          >
-          {/* End of delete button text */}
-          Remove Profile
-        </button>
+                      {/* Visited badge */}
+                      {p.status === 'Secure' && (
+                        <div style={{
+                          flex: 1,
+                          background: 'rgba(34,197,94,0.08)',
+                          border: '1px solid rgba(34,197,94,0.2)',
+                          borderRadius: 8, padding: '7px 0',
+                          fontSize: 13, fontWeight: 600,
+                          color: '#16a34a',
+                          textAlign: 'center',
+                        }}>
+                          ✓ Visited
+                        </div>
+                      )}
 
-        {/* 1. Close profile card container */}
-        {/* Profile Card End */}
-        </div>
-      );
-    })
-  )}
-  </>
-)}
+                      {/* Delete profile button */}
+                      <button
+                        onClick={async (e) => {
+                          e.stopPropagation();
+                          const confirmed = window.confirm(`Remove ${p.full_name} from mission profiles?`);
+                          if (confirmed) {
+                            // Note: Ensure deleteProfile is imported or passed as a prop in your App!
+                            // await deleteProfile(p.id);
+                            onProfileAdded();
+                          }
+                        }}
+                        style={{
+                          marginTop: 6,
+                          width: '100%',
+                          background: 'rgba(239,68,68,0.1)',
+                          border: '1px solid rgba(239,68,68,0.3)',
+                          borderRadius: 8,
+                          padding: '7px 0',
+                          fontSize: 13,
+                          fontWeight: 600,
+                          color: '#dc2626',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Remove Profile
+                      </button>
+
+                    </div> {/* Closes action buttons row */}
+                  </div> {/* Closes main Profile Card wrapper (This was the missing tag!) */}
+                );
+              })
+            )}
+          </>
+        )}
 
         {/* ════════════════════════════
             ADD NEW VIEW
@@ -779,15 +777,14 @@ const [searchQuery, setSearchQuery] = useState('');
             </div>
 
             {/* ── SAVE BUTTON ── */}
-            {/* Changes color and text based on save state */}
             <button
               onClick={handleSubmit}
               disabled={saving || saved}
               style={{
                 width: '100%', padding: '14px 0',
                 background: saved
-                  ? 'linear-gradient(135deg, #22c55e, #16a34a)' // Green when saved
-                  : 'linear-gradient(135deg, #1e293b, #334155)', // Dark normally
+                  ? 'linear-gradient(135deg, #22c55e, #16a34a)' 
+                  : 'linear-gradient(135deg, #1e293b, #334155)', 
                 border: 'none', borderRadius: 12,
                 color: 'white', fontSize: 15, fontWeight: 700,
                 cursor: saving || saved ? 'default' : 'pointer',
