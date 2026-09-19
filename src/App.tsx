@@ -16,7 +16,7 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 
 // Import our components (each in its correct folder)
 import { Login } from './components/Login';
-import { Sidebar } from './components/Sidebar';
+import { Sidebar } from './components/SidebarTemp';
 
 // Import our data functions
 import { getLocalProfiles, syncWithSupabase } from './lib/sync';
