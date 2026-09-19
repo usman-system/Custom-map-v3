@@ -473,7 +473,7 @@ export const Sidebar = ({
                     {/* Action buttons row */}
                     <div style={{ marginTop: 10, display: 'flex', gap: 6 }}>
 
-                      {/* Apple Maps button - best for iPad and iPhone */}
+                      {/* Apple Maps button */}
                       <button
                         onClick={e => {
                           e.stopPropagation();
@@ -494,7 +494,7 @@ export const Sidebar = ({
                         🍎 Apple Maps
                       </button>
 
-                      {/* Google Maps button - best for laptops and Android */}
+                      {/* Google Maps button */}
                       <button
                         onClick={e => {
                           e.stopPropagation();
@@ -563,8 +563,7 @@ export const Sidebar = ({
                           e.stopPropagation();
                           const confirmed = window.confirm(`Remove ${p.full_name} from mission profiles?`);
                           if (confirmed) {
-                            // Note: Ensure deleteProfile is imported or passed as a prop in your App!
-                            // await deleteProfile(p.id);
+                            // TODO: Implement deleteProfile if imported, for now just refresh list
                             onProfileAdded();
                           }
                         }}
@@ -585,7 +584,7 @@ export const Sidebar = ({
                       </button>
 
                     </div> {/* Closes action buttons row */}
-                  </div> {/* Closes main Profile Card wrapper (This was the missing tag!) */}
+                  </div> {/* Closes main Profile Card wrapper */}
                 );
               })
             )}
