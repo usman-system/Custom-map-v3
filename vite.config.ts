@@ -7,6 +7,9 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: {
+        maximumFileSizeToCacheInBytes: 4000000 // Increases limit to 4MB
+      },
       manifest: {
         name: 'OSP Command Center',
         short_name: 'OSP Command',
