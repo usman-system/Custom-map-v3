@@ -583,8 +583,8 @@ export const Sidebar = ({
                         Remove Profile
                       </button>
 
-                    </div> {/* Closes action buttons row */}
-                  </div> {/* Closes main Profile Card wrapper */}
+                    </div>
+                  </div>
                 );
               })
             )}
