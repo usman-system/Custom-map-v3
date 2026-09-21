@@ -559,22 +559,14 @@ export const Sidebar = ({
 
                       {/* Delete profile button */}
                       <button
-                        onClick={async (e) => {
-                          e.stopPropagation();
-                          const confirmed = window.confirm(`Remove ${p.full_name} from mission profiles?`);
-                          if (confirmed) {
-                            // TODO: Implement deleteProfile if imported, for now just refresh list
-                            onProfileAdded();
-                          }
-                        }}
-                                                onClick={async (e) => {
-                          e.stopPropagation();
-                          const confirmed = window.confirm(`Remove ${p.full_name} from mission profiles?`);
-                          if (confirmed) {
-                            deleteLocalProfile(p.id);
-                            onProfileAdded(); // Instantly refreshes the UI
-                          }
-                        }}
+onClick={async (e) => {
+  e.stopPropagation();
+  const confirmed = window.confirm(`Remove ${p.full_name} from mission profiles?`);
+  if (confirmed) {
+    deleteLocalProfile(p.id);
+    onProfileAdded(); // Instantly refreshes the UI
+  }
+}}
                         style={{
                           marginTop: 6,
                           width: '100%',
