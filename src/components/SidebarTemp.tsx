@@ -294,7 +294,7 @@ export const Sidebar = ({
             />
             <div>
               <div style={{ fontSize: 15, fontWeight: 700, color: '#1e293b' }}>
-                OSP Command
+                OSP Command v1.1
               </div>
               <div style={{ fontSize: 11, color: '#64748b' }}>
                 Op: {operativeId}
