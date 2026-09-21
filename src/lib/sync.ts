@@ -141,3 +141,8 @@ export const deleteProfile = async (id: string): Promise<void> => {
     }
   }
 };
+export const deleteLocalProfile = (id: string) => {
+  const existing = getLocalProfiles();
+  const filtered = existing.filter((p: any) => p.id !== id);
+  localStorage.setItem('osp_profiles', JSON.stringify(filtered));
+};

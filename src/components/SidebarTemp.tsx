@@ -9,7 +9,7 @@
 
 import { useState, useEffect } from 'react';
 import type { Profile } from '../types/index';
-import { saveLocalProfile, syncWithSupabase, getLocalProfiles } from '../lib/sync';
+import { saveLocalProfile, syncWithSupabase, getLocalProfiles, deleteLocalProfile } from '../lib/sync';
 
 // What information this component needs
 // from its parent (App.tsx)
@@ -565,6 +565,14 @@ export const Sidebar = ({
                           if (confirmed) {
                             // TODO: Implement deleteProfile if imported, for now just refresh list
                             onProfileAdded();
+                          }
+                        }}
+                                                onClick={async (e) => {
+                          e.stopPropagation();
+                          const confirmed = window.confirm(`Remove ${p.full_name} from mission profiles?`);
+                          if (confirmed) {
+                            deleteLocalProfile(p.id);
+                            onProfileAdded(); // Instantly refreshes the UI
                           }
                         }}
                         style={{
