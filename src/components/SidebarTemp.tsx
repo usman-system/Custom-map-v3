@@ -10,6 +10,7 @@
 import { useState, useEffect } from 'react';
 import type { Profile } from '../types/index';
 import { saveLocalProfile, syncWithSupabase, getLocalProfiles, deleteLocalProfile } from '../lib/sync';
+import { Trash2 } from 'lucide-react';
 
 // What information this component needs
 // from its parent (App.tsx)
@@ -558,30 +559,35 @@ export const Sidebar = ({
                       )}
 
                       {/* Delete profile button */}
-                      <button
-onClick={async (e) => {
-  e.stopPropagation();
-  const confirmed = window.confirm(`Remove ${p.full_name} from mission profiles?`);
-  if (confirmed) {
-    deleteLocalProfile(p.id);
-    onProfileAdded(); // Instantly refreshes the UI
-  }
-}}
-                        style={{
-                          marginTop: 6,
-                          width: '100%',
-                          background: 'rgba(239,68,68,0.1)',
-                          border: '1px solid rgba(239,68,68,0.3)',
-                          borderRadius: 8,
-                          padding: '7px 0',
-                          fontSize: 13,
-                          fontWeight: 600,
-                          color: '#dc2626',
-                          cursor: 'pointer',
-                        }}
-                      >
-                        Remove Profile
-                      </button>
+                      {/* Delete Profile Icon Button */}
+<button
+  onClick={async (e) => {
+    e.stopPropagation();
+    const confirmed = window.confirm(`Remove ${p.full_name} from mission profiles?`);
+    if (confirmed) {
+      deleteLocalProfile(p.id || p.full_name); 
+      onProfileAdded(); 
+      
+      setTimeout(() => {
+        window.location.reload();
+      }, 100);
+    }
+  }}
+  style={{
+    background: 'rgba(239,68,68,0.1)',
+    border: '1px solid rgba(239,68,68,0.3)',
+    borderRadius: 8,
+    padding: '6px',
+    color: '#dc2626',
+    cursor: 'pointer',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center'
+  }}
+  title="Remove Profile"
+>
+  <Trash2 size={16} />
+</button>
 
                     </div>
                   </div>
