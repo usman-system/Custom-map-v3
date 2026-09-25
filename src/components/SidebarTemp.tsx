@@ -173,8 +173,11 @@ export const Sidebar = ({
     if (!formData.guardian_name?.trim()) {
       return alert('Guardian name is required.');
     }
-    if (!formData.latitude || !formData.longitude) {
-      return alert('Location is required. Use GPS button or enter manually.');
+        const lat = Number(formData.latitude);
+    const lng = Number(formData.longitude);
+
+    if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+      return alert('Please enter valid GPS coordinates. Latitude must be a number between -90 and 90, and Longitude between -180 and 180.');
     }
 
     setSaving(true);

@@ -18,8 +18,28 @@ const STORAGE_KEY = 'osp_alpha_profiles_v3';
 // ── READ from local storage ───────────────
 // Returns all profiles saved on this device
 export const getLocalProfiles = (): Profile[] => {
-  const data = localStorage.getItem(STORAGE_KEY);
-  return data ? JSON.parse(data) : [];
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      localStorage.removeItem(STORAGE_KEY);
+      return [];
+    }
+
+    // Filter out corrupted entries: require a valid object, a name, and coordinate data
+    return parsed.filter((p: any) => {
+      const hasName = typeof p?.full_name === 'string' && p.full_name.trim().length > 0;
+      const hasValidLat = p?.latitude !== undefined && !isNaN(Number(p.latitude));
+      const hasValidLng = p?.longitude !== undefined && !isNaN(Number(p.longitude));
+      return Boolean(p && hasName && hasValidLat && hasValidLng);
+    });
+  } catch (error) {
+    console.error('Storage corrupted, resetting local profile cache:', error);
+    localStorage.removeItem(STORAGE_KEY);
+    return [];
+  }
 };
 
 // ── SAVE to local storage ─────────────────
