@@ -572,8 +572,8 @@ export const Sidebar = ({
       onProfileAdded(); 
       
       setTimeout(() => {
-        window.location.reload();
-      }, 100);
+  window.location.reload();
+}, 100);
     }
   }}
   style={{
