@@ -573,21 +573,18 @@ export const Sidebar = ({
 
                       {/* Delete profile button */}
                       {/* Delete Profile Icon Button */}
-<button
+                      <button type="button"
   onClick={async (e) => {
+    e.preventDefault();
     e.stopPropagation();
-    const confirmed = window.confirm(`Remove ${p.full_name} from mission profiles?`);
-    if (confirmed) {
-      deleteLocalProfile(p.id || p.full_name); 
-      onProfileAdded(); 
-      
-      setTimeout(() => {
-  window.location.reload();
-}, 100);
-    }
-  }}
-  style={{
-    background: 'rgba(239,68,68,0.1)',
+          const confirmed = window.confirm(`Remove ${p.full_name} from mission profiles?`);
+      if (confirmed) {
+        deleteLocalProfile(p.id || p.full_name);
+        onProfileAdded();
+      }
+    }}
+    style={{
+      background: 'rgba(239,68,68,0.1)',
     border: '1px solid rgba(239,68,68,0.3)',
     borderRadius: 8,
     padding: '6px',
