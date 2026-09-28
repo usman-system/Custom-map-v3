@@ -161,8 +161,9 @@ export const deleteProfile = async (id: string): Promise<void> => {
     }
   }
 };
-export const deleteLocalProfile = (id: string) => {
+export const deleteLocalProfile = (identifier: string) => {
   const existing = getLocalProfiles();
-  const filtered = existing.filter((p: any) => p.id !== id);
-  localStorage.setItem('osp_profiles', JSON.stringify(filtered));
+  const filtered = existing.filter((p: any) => p.id !== identifier && p.full_name !== identifier);
+  // FIX: Using the correct STORAGE_KEY instead of the hardcoded 'osp_profiles'
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
 };

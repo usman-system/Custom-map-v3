@@ -32,6 +32,16 @@ const statusColor = (status: string) => {
   if (status === 'Pending') return '#f59e0b'; // Amber
   return '#ef4444';                            // Red for Off Mission
 };
+  const handleEnterToNext = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      e.preventDefault(); 
+      const inputs = Array.from(document.querySelectorAll('input, select'));
+      const currentIndex = inputs.indexOf(e.target as any);
+      if (currentIndex > -1 && currentIndex < inputs.length - 1) {
+        (inputs[currentIndex + 1] as HTMLElement).focus();
+      }
+    }
+  };
 
 // ── REUSABLE STYLES ───────────────────────
 // Glass card style used throughout the sidebar
@@ -624,6 +634,8 @@ export const Sidebar = ({
                     value={formData.full_name}
                     onChange={handleChange}
                     placeholder="Child's full name"
+                    onKeyDown={handleEnterToNext}
+                    enterKeyHint="next"
                   />
                 </div>
                 <div style={{ display: 'flex', gap: 8 }}>
@@ -660,6 +672,8 @@ export const Sidebar = ({
                     onChange={handleChange}
                     rows={2}
                     placeholder="Food, shelter, medical..."
+                    onKeyDown={handleEnterToNext}
+                    enterKeyHint="next"
                   />
                 </div>
               </div>
@@ -682,6 +696,8 @@ export const Sidebar = ({
                     value={formData.guardian_name}
                     onChange={handleChange}
                     placeholder="Guardian's full name"
+                    onKeyDown={handleEnterToNext}
+                    enterKeyHint="next"
                   />
                 </div>
                 <div>
@@ -692,6 +708,8 @@ export const Sidebar = ({
                     value={formData.cnic_number}
                     onChange={handleChange}
                     placeholder="XXXXX-XXXXXXX-X"
+                    onKeyDown={handleEnterToNext}
+                    enterKeyHint="next"
                   />
                 </div>
                 <div>
@@ -702,6 +720,8 @@ export const Sidebar = ({
                     value={formData.contact_no}
                     onChange={handleChange}
                     placeholder="+92 XXX XXXXXXX"
+                    onKeyDown={handleEnterToNext}
+                    enterKeyHint="next"
                   />
                 </div>
               </div>
@@ -741,6 +761,8 @@ export const Sidebar = ({
                     value={formData.latitude || ''}
                     onChange={handleChange}
                     placeholder="0.000000"
+                    onKeyDown={handleEnterToNext}
+                    enterKeyHint="next"
                   />
                 </div>
                 <div style={{ flex: 1 }}>
@@ -752,6 +774,8 @@ export const Sidebar = ({
                     value={formData.longitude || ''}
                     onChange={handleChange}
                     placeholder="0.000000"
+                    onKeyDown={handleEnterToNext}
+                    enterKeyHint="next"
                   />
                 </div>
               </div>
@@ -780,6 +804,8 @@ export const Sidebar = ({
                   value={formData.photo_url || ''}
                   onChange={handleChange}
                   placeholder="https://..."
+                  onKeyDown={handleEnterToNext}
+                  enterKeyHint="next"
                 />
               </div>
             </div>
